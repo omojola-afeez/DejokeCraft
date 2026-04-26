@@ -94,19 +94,19 @@
 </nav>
 
 <!-- HERO -->
-<section id="hero" class="hero-bg relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+<section id="hero" class="hero-bg relative min-h-screen flex flex-col items-center justify-center text-center px-4 sm:px-6 overflow-hidden">
   <div class="orb w-96 h-96 opacity-40" style="background:#003265;top:-10%;left:-8%"></div>
   <div class="orb w-72 h-72 opacity-20" style="background:rgba(212,175,55,.1);bottom:10%;right:-5%"></div>
-  <div class="relative z-10 max-w-3xl mx-auto">
+  <div class="relative z-10 max-w-3xl mx-auto w-full">
     <p class="orn mb-8">
       <span class="line"></span><span class="orn-diamond"></span>
-      <span class="font-body text-[10px] tracking-[.3em] uppercase text-gold/60">Lagos & Ilorin · Nigeria · Worldwide Delivery</span>
+      <span class="font-body text-[9px] tracking-[.15em] uppercase text-gold/60" style="max-width:220px;display:inline-block;line-height:1.6;text-align:center">Lagos & Ilorin · Nigeria<br>Worldwide Delivery</span>
       <span class="orn-diamond"></span><span class="line r"></span>
     </p>
-    <h1 class="font-display font-light tracking-[.22em] uppercase mb-1" style="font-size:clamp(2.8rem,8vw,6rem);line-height:1.05">
+    <h1 class="font-display font-light uppercase mb-1" style="font-size:clamp(1.8rem,6vw,6rem);line-height:1.1;letter-spacing:clamp(0.08em,2vw,0.22em);">
       <span class="gold-text">Dejoke</span><span style="color:rgba(255,255,255,.25)">_</span><span class="text-white">Craft</span>
     </h1>
-    <div aria-hidden="true" class="reflection font-display font-light tracking-[.22em] uppercase gold-text" style="font-size:clamp(2.8rem,8vw,6rem);line-height:1.05">Dejoke_Craft</div>
+    <div aria-hidden="true" class="reflection font-display font-light uppercase gold-text" style="font-size:clamp(1.8rem,6vw,6rem);line-height:1.1;letter-spacing:clamp(0.08em,2vw,0.22em);">Dejoke_Craft</div>
     <p class="font-display italic text-white/55 mt-7 mb-9" style="font-size:clamp(.95rem,2.5vw,1.4rem);letter-spacing:.05em">"Radiant Beads, Timeless Elegance"</p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center">
       <a href="#collection" class="btn-gold px-10 py-4 font-body text-sm tracking-[.14em] uppercase">Explore Collection</a>
@@ -834,9 +834,11 @@ function closeCart() {
 function sendWhatsApp() {
   const items = Object.values(cart);
   if (!items.length) return;
-  const list = items.map((p,i) => `${i+1}. ${p.name} (${p.category})`).join('%0A');
-  const msg = `Hello Dejoke_Craft! %F0%9F%8C%9F%0A%0AI%27m interested in the following pieces:%0A%0A${list}%0A%0ACould you please send me prices and availability?%0A%0AThank you!`;
-  window.open(`https://wa.me/2348082769964?text=${msg}`,'_blank');
+  // Build plain text message then encode properly
+  const itemLines = items.map((p,i) => (i+1) + '. ' + p.name + ' (' + p.category + ')').join('\n');
+  const msg = 'Hello Dejoke_Craft!\n\nI am interested in the following pieces:\n\n' + itemLines + '\n\nCould you please send me the prices and availability for each item?\n\nThank you!';
+  const encoded = encodeURIComponent(msg);
+  window.open('https://wa.me/2348082769964?text=' + encoded, '_blank');
 }
 
 function observeReveal() {
